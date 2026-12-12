@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitaAI - Smart Lifestyle Health Predictor</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Firebase Compat SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-gradient-mesh"></div>
+
+    <!-- Global Loader -->
+    <div id="global-loader" class="hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <div id="app-root">
+        <!-- ============================================== -->
+        <!-- VIEW: LANDING PAGE -->
+        <!-- ============================================== -->
+        <div id="view-landing" class="view active">
+            
+            <!-- NAVBAR -->
+            <nav class="navbar" id="main-nav">
+                <div class="nav-container">
+                    <div class="logo">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <span>VitaAI</span>
+                    </div>
+                    
+                    <ul class="nav-links desktop-only">
+                        <li><a href="#hero" class="scroll-link">Home</a></li>
+                        <li><a href="#/vitalai/dashboard" onclick="if(window.VitalRouter) VitalRouter.navigate('dashboard'); else app.navigate('dashboard'); return false;">Dashboard</a></li>
+                        <li><a href="#/vitalai/prediction" onclick="if(window.VitalRouter) VitalRouter.navigate('prediction'); else app.navigate('prediction'); return false;">AI Predictions</a></li>
+                        <li><a href="#features" class="scroll-link">Features</a></li>
+                        <li><a href="#why-us" class="scroll-link">About</a></li>
+                        <li><a href="#emergency" class="scroll-link">Emergency</a></li>
+                        <li><a href="#footer" class="scroll-link">Contact</a></li>
+                    </ul>
+
+                    <div class="nav-actions">
+                        <div class="lang-selector desktop-only">
+                            <i class="fa-solid fa-globe"></i>
+                            <select id="lang-select">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="mr">Marathi</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-text" onclick="if(window.VitalRouter) VitalRouter.navigate('auth'); else app.navigate('auth');">Login</button>
+                        <button class="btn btn-primary" onclick="if(window.VitalRouter) VitalRouter.navigate('auth'); else app.navigate('auth');">Get Started</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- HERO SECTION -->
+            <section id="hero" class="hero-section">
+                <div class="hero-container">
+                    <div class="hero-left fade-in">
+                        <div class="trust-pill">
+                            <span class="pulse-dot"></span> Next-Gen Health Intelligence
+                        </div>
+                        <h1>Predict Your Health Before <span class="text-gradient">Symptoms Appear</span></h1>
+                        <p class="hero-sub">Advanced AI analyzes your lifestyle habits and detects health risks before they become serious.</p>
+                        
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary btn-large" onclick="app.toggleChat()"><i class="fa-solid fa-message"></i> Start AI Chat</button>
+                            <button class="btn btn-secondary btn-large" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})"><i class="fa-solid fa-chart-pie"></i> Check Health Score</button>
+                        </div>
+
+                        <div class="trust-indicators mt-3">
+                            <span><i class="fa-solid fa-circle-check text-green"></i> AI Powered</span>
+                            <span><i class="fa-solid fa-lock text-blue"></i> Secure Health Data</span>
+                            <span><i class="fa-solid fa-wand-magic-sparkles text-purple"></i> Personalized Insights</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-right fade-in delay-1">
+                        <div class="hero-image-wrapper">
+                            <!-- Premium AI image of a doctor/health tech -->
+                            <img src="assets/images/hero-ai.png" alt="Premium Healthcare AI" class="main-hero-img">
+                            
+                            <!-- Floating Cards -->
+                            <div class="float-card fc-1 glass-card">
+                                <div class="fc-icon bg-blue-light"><i class="fa-solid fa-bed"></i></div>
+                                <div>
+                                    <div class="fc-title">Sleep Score</div>
+                                    <div class="fc-value">85/100 <span class="text-green text-sm">↑ Optimal</span></div>
+                                </div>
+                            </div>
+
+                            <div class="float-card fc-2 glass-card">
+                                <div class="fc-icon bg-orange-light"><i class="fa-solid fa-brain"></i></div>
+                                <div>
+                                    <div class="fc-title">Stress Level</div>
+                                    <div class="fc-value">Low <span class="text-green text-sm">Healthy</span></div>
+                                </div>
+                            </div>
+
+                            <div class="float-card fc-3 glass-card">
+                                <div class="fc-icon bg-red-light"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <div>
+                                    <div class="fc-title">Heart Rate</div>
+                                    <div class="fc-value">72 <span class="text-muted text-sm">bpm</span></div>
+                                </div>
+                            </div>
+
+                            <div class="float-card fc-4 glass-card">
+                                <div class="fc-icon bg-green-light"><i class="fa-solid fa-shield-heart"></i></div>
+                                <div>
+                                    <div class="fc-title">Health Score</div>
+                                    <div class="fc-value text-gradient">Excellent</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FUTURE HEALTH INSIGHTS SECTION -->
+            <section id="future-insights" class="premium-section" style="background: var(--bg-main);">
+                <div class="container">
+                    <div class="future-insights-layout">
+                        <!-- Left Side: Modern AI Twin Graphic -->
+                        <div class="future-insights-left fade-in">
+                            <div class="twin-visual-wrapper">
+                                <!-- Futuristic Medical Graphics -->
+                                <div class="twin-hud-badge twin-badge-top">
+                                    <i class="fa-solid fa-dna text-purple"></i>
+                                    <span>Bio-Twin Active</span>
+                                </div>
+                                <div class="twin-hud-badge twin-badge-bottom">
+                                    <i class="fa-solid fa-circle-nodes text-blue"></i>
+                                    <span>Projections Synced</span>
+                                </div>
+                                
+                                <!-- Holographic Wireframe Twin Graphic -->
+                                <div class="twin-hologram-container">
+                                    <img src="assets/images/hologram.png" alt="Futuristic AI Twin wireframe" class="twin-avatar-img" id="homepage-twin-img" onerror="this.src='https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80'">
+                                    <div class="hologram-glow-ring"></div>
+                                    <div class="hologram-scanning-line"></div>
+                                </div>
+                                
+                                <!-- Timeline Visualization overlay -->
+                                <div class="timeline-visual-overlay">
+                                    <div class="timeline-point pt-30">
+                                        <div class="point-dot dot-green"></div>
+                                        <span>30 Days</span>
+                                    </div>
+                                    <div class="timeline-point pt-90">
+                                        <div class="point-dot dot-yellow"></div>
+                                        <span>90 Days</span>
+                                    </div>
+                                    <div class="timeline-point pt-180">
+                                        <div class="point-dot dot-purple"></div>
+                                        <span>180 Days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Section Details -->
+                        <div class="future-insights-right fade-in delay-1">
+                            <span class="sub-heading" style="background: rgba(139,92,246,0.1); color: var(--purple);">🧬 Future Health Insights</span>
+                            <h2>Discover How Today's Habits Shape Your Future</h2>
+                            <p class="section-subtitle">Discover how your current lifestyle may affect your future health over the next 30, 90, and 180 days.</p>
+                            <p class="section-desc mb-2">Your habits today shape your health tomorrow. Explore possible future outcomes and compare healthier lifestyle choices.</p>
+                            
+                            <div class="insights-benefits mb-2">
+                                <div class="benefit-item">
+                                    <i class="fa-solid fa-shield-heart text-purple"></i>
+                                    <span>Predict cumulative effects of stress, sleep, and nutrition.</span>
+                                </div>
+                                <div class="benefit-item">
+                                    <i class="fa-solid fa-code-compare text-blue"></i>
+                                    <span>Compare your current path vs. an optimized lifestyle side-by-side.</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-large" onclick="app.openFutureHealthModal()">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Explore Future Health
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES SECTION -->
+            <section id="features" class="premium-section bg-white-soft">
+                <div class="container">
+                    <div class="section-header text-center fade-in">
+                        <span class="sub-heading">Intelligent Features</span>
+                        <h2>Everything You Need for a Healthier Tomorrow</h2>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card-premium fade-in glass-card" onclick="if(window.VitalRouter) VitalRouter.navigate('prediction/health'); else app.openPredictionModal();" style="cursor:pointer;">
+                            <img src="assets/images/human-body.png" alt="AI Prediction">
+                            <div class="fcp-content">
+                                <h3>AI Health Prediction</h3>
+                                <p>Advanced AI analyzes your lifestyle patterns, predicts possible health risks, and provides personalized preventive recommendations before symptoms appear.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-premium fade-in glass-card delay-1" onclick="if(window.VitalRouter) VitalRouter.navigate('dashboard'); else app.openDashboardModal();" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=600&q=80" alt="Dashboard">
+                            <div class="fcp-content">
+                                <h3>Health Score Dashboard</h3>
+                                <p>Interactive, real-time analytics visualizing your holistic wellbeing at a glance.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-premium fade-in glass-card delay-2" onclick="if(window.VitalRouter) VitalRouter.navigate('diet'); else app.openDietModal();" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80" alt="Diet">
+                            <div class="fcp-content">
+                                <h3>Diet Recommendation</h3>
+                                <p>Smart nutritional planning adapted to your metabolic rate and wellness goals.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-premium fade-in glass-card" onclick="if(window.VitalRouter) VitalRouter.navigate('exercise'); else app.openExerciseModal();" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="Exercise">
+                            <div class="fcp-content">
+                                <h3>Exercise Planning</h3>
+                                <p>Customized workout regimens to build endurance, strength, and cardiovascular health.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-premium fade-in glass-card delay-1" onclick="if(window.VitalRouter) VitalRouter.navigate('risk'); else app.openRiskModal();" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=600&q=80" alt="Risk Detection">
+                            <div class="fcp-content">
+                                <h3>Risk Detection</h3>
+                                <p>Proactive alerts notifying you of anomalous patterns requiring attention.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-premium fade-in glass-card delay-2" onclick="if(window.VitalRouter) VitalRouter.navigate('wellness'); else app.openWellnessTracker();" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=600&q=80" alt="Tracking">
+                            <div class="fcp-content">
+                                <h3>Daily Health Tracking</h3>
+                                <p>Effortlessly log sleep, mood, hydration, and steps in our beautifully crafted interface.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY LIFEGUARD AI / TRUST SECTION -->
+            <section id="why-us" class="premium-section">
+                <div class="container">
+                    <div class="trust-layout">
+                        <div class="trust-image fade-in">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="Secure Health Data">
+                            <div class="stats-overlay glass-card">
+                                <div class="stat-item">
+                                    <div class="stat-num counter" data-target="98">0</div><span class="stat-sym">%</span>
+                                    <div class="stat-label">Prediction Accuracy</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-num">24/7</div>
+                                    <div class="stat-label">Smart Assistance</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-num counter" data-target="5000">0</div><span class="stat-sym">+</span>
+                                    <div class="stat-label">Health Analyses</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="trust-content fade-in delay-1">
+                            <span class="sub-heading">Trust & Security</span>
+                            <h2>Why Thousands Trust VitaAI</h2>
+                            <p class="mb-2">We combine clinical-grade algorithms with bank-level encryption to provide you with insights you can trust.</p>
+                            
+                            <ul class="reasons-list">
+                                <li>
+                                    <div class="icon-box bg-blue-light"><i class="fa-solid fa-microscope"></i></div>
+                                    <div>
+                                        <h4>Early Disease Detection</h4>
+                                        <p>Identify metabolic and cardiovascular risks years before clinical manifestation.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-box bg-green-light"><i class="fa-solid fa-user-doctor"></i></div>
+                                    <div>
+                                        <h4>Personalized AI Recommendations</h4>
+                                        <p>Insights tailored specifically to your biometric data, not generic advice.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-box bg-orange-light"><i class="fa-solid fa-wave-square"></i></div>
+                                    <div>
+                                        <h4>Daily Health Monitoring</h4>
+                                        <p>Continuous analysis of your lifestyle vectors to ensure you stay on track.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-box bg-purple-light"><i class="fa-solid fa-lock"></i></div>
+                                    <div>
+                                        <h4>Secure Private Data</h4>
+                                        <p>HIPAA-compliant infrastructure ensuring your data never falls into the wrong hands.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOW IT WORKS SECTION -->
+            <section class="premium-section bg-white-soft" id="how-it-works">
+                <div class="container text-center">
+                    <span class="sub-heading">Workflow</span>
+                    <h2>How VitaAI Works</h2>
+                    
+                    <div class="workflow-container mt-3 fade-in">
+                        <div class="workflow-step">
+                            <div class="step-img"><img src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&w=300&q=80" alt="Data Input"></div>
+                            <div class="step-num">1</div>
+                            <h4>Enter Lifestyle Data</h4>
+                            <p>Input habits securely.</p>
+                        </div>
+                        <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        
+                        <div class="workflow-step">
+                            <div class="step-img"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=300&q=80" alt="AI Analyzes"></div>
+                            <div class="step-num">2</div>
+                            <h4>AI Analyzes Patterns</h4>
+                            <p>Deep neural processing.</p>
+                        </div>
+                        <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        
+                        <div class="workflow-step">
+                            <div class="step-img"><img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=300&q=80" alt="Risk Detection"></div>
+                            <div class="step-num">3</div>
+                            <h4>Risk Detection</h4>
+                            <p>Identify health anomalies.</p>
+                        </div>
+                        <div class="step-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                        
+                        <div class="workflow-step">
+                            <div class="step-img"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=300&q=80" alt="Health Plan"></div>
+                            <div class="step-num">4</div>
+                            <h4>Personalized Plan</h4>
+                            <p>Actionable daily steps.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE DASHBOARD MOCKUP -->
+            <section class="premium-section" id="dashboard-preview">
+                <div class="container">
+                    <div class="section-header text-center fade-in">
+                        <span class="sub-heading">Experience</span>
+                        <h2>Interactive Health Dashboard</h2>
+                        <p>A glimpse into your command center for personal wellness.</p>
+                    </div>
+
+                    <div class="mock-dashboard glass-card fade-in delay-1">
+                        <div class="mock-dash-header">
+                            <div class="mock-user">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                                <div>
+                                    <h5>Sarah Jenkins</h5>
+                                    <span>Premium Member</span>
+                                </div>
+                            </div>
+                            <div class="mock-actions">
+                                <button class="btn btn-outline-sm">Download Report</button>
+                            </div>
+                        </div>
+                        
+                        <div class="mock-dash-grid">
+                            <!-- Metrics -->
+                            <div class="mock-card mc-score">
+                                <h4>Health Score</h4>
+                                <div class="mc-score-val text-green">78<span class="text-muted">/100</span></div>
+                                <div class="progress-bar-thin"><div class="fill bg-green" style="width: 78%"></div></div>
+                            </div>
+                            <div class="mock-card mc-risk">
+                                <h4>Risk Meter</h4>
+                                <div class="mc-score-val text-blue">Low</div>
+                                <div class="progress-bar-thin"><div class="fill bg-blue" style="width: 20%"></div></div>
+                            </div>
+                            <div class="mock-card mc-bmi">
+                                <h4>BMI Index</h4>
+                                <div class="mc-score-val text-purple">22.4</div>
+                                <span>Healthy Range</span>
+                            </div>
+
+                            <!-- Charts -->
+                            <div class="mock-card mc-chart-1">
+                                <h4>Weekly Progress</h4>
+                                <div class="chart-wrapper"><canvas id="mockBarChart"></canvas></div>
+                            </div>
+                            <div class="mock-card mc-chart-2">
+                                <h4>Sleep vs Stress Analysis</h4>
+                                <div class="chart-wrapper"><canvas id="mockDoughnutChart"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DAILY MOTIVATION -->
+            <section class="premium-section motivation-section" id="motivation">
+                <div class="motivation-overlay"></div>
+                <div class="container text-center relative z-10 fade-in">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <h2 id="rotating-quote">"Small healthy habits create big life changes."</h2>
+                    <div class="quote-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EMERGENCY SECTION -->
+            <section class="premium-section bg-white-soft" id="emergency">
+                <div class="container">
+                    <div class="section-header text-center fade-in">
+                        <span class="sub-heading text-red">Critical Support</span>
+                        <h2>Emergency Assistance</h2>
+                        <p>Instant access to healthcare professionals when every second counts.</p>
+                    </div>
+
+                    <div class="emergency-grid mt-3">
+                        <div class="emergency-card glass-card border-red fade-in">
+                            <div class="em-icon bg-red"><i class="fa-solid fa-truck-medical"></i></div>
+                            <h3>🚑 Ambulance: 108</h3>
+                            <p>Immediate dispatch for physical emergencies and critical trauma.</p>
+                            <a href="tel:108" class="btn btn-red w-full mt-2" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Call 108</a>
+                        </div>
+                        <div class="emergency-card glass-card border-blue fade-in delay-1">
+                            <div class="em-icon bg-blue"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3>🚓 Police: 100</h3>
+                            <p>Immediate police dispatch for safety and security emergencies.</p>
+                            <a href="tel:100" class="btn btn-primary w-full mt-2" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Call 100</a>
+                        </div>
+                        <div class="emergency-card glass-card border-blue fade-in delay-2">
+                            <div class="em-icon bg-blue"><i class="fa-solid fa-phone"></i></div>
+                            <h3>📞 National Emergency: 112</h3>
+                            <p>Single emergency number for all types of emergency assistance.</p>
+                            <a href="tel:112" class="btn btn-primary w-full mt-2" style="text-decoration:none;"><i class="fa-solid fa-phone"></i> Call 112</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALL TO ACTION -->
+            <section class="premium-cta">
+                <div class="container text-center fade-in">
+                    <h2>Start Your Smart Health Journey Today</h2>
+                    <p>Join the revolution in preventative healthcare. Your future self will thank you.</p>
+                    <div class="cta-buttons mt-3">
+                        <button class="btn btn-primary btn-large shadow-lg" onclick="app.navigate('auth')">Create Free Account</button>
+                        <button class="btn btn-white btn-large" onclick="app.navigate('auth')">Try AI Assessment</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer id="footer" class="footer">
+                <div class="container">
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <div class="logo">
+                                <i class="fa-solid fa-shield-heart"></i>
+                                <span>VitaAI</span>
+                            </div>
+                            <p class="tagline mt-1">Smart Health Starts Here</p>
+                            <div class="social-links mt-2">
+                                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Quick Links</h4>
+                            <ul>
+                                <li><a href="#hero">Home</a></li>
+                                <li><a href="#features">Features</a></li>
+                                <li><a href="#why-us">About Us</a></li>
+                                <li><a href="#emergency">Emergency</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-links">
+                            <h4>Legal</h4>
+                            <ul>
+                                <li><a href="#">Privacy Policy</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Cookie Policy</a></li>
+                            </ul>
+                        </div>
+                        <div class="footer-contact">
+                            <h4>Contact Info</h4>
+                            <ul>
+                                <li><i class="fa-solid fa-envelope"></i> support@vitaai.com</li>
+                                <li><i class="fa-solid fa-phone"></i> +1 (800) 123-4567</li>
+                                <li><i class="fa-solid fa-location-dot"></i> Silicon Valley, CA</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 VitaAI. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: AUTHENTICATION (Split Screen) -->
+        <!-- ============================================== -->
+        <div id="view-auth" class="view hidden">
+            <!-- Reuse existing auth template but update VitaAI text -->
+            <div class="auth-split">
+                <div class="auth-left">
+                    <div class="auth-hero-content">
+                        <h2 class="glow-text">Welcome to VitaAI</h2>
+                        <div class="floating-elements-container">
+                            <div class="floating-stat stat-1"><i class="fa-solid fa-bullseye"></i> 98% Accuracy</div>
+                            <div class="floating-stat stat-2"><i class="fa-solid fa-clock"></i> 24/7 AI</div>
+                            <div class="floating-stat stat-3"><i class="fa-solid fa-users"></i> 5000+ Users</div>
+                            <div class="anim-badge badge-heart"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div class="anim-badge badge-brain"><i class="fa-solid fa-brain"></i></div>
+                            <div class="anim-badge badge-shield"><i class="fa-solid fa-shield-halved"></i></div>
+                        </div>
+                        <img class="auth-hero-img" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="VitaAI Authentication">
+                        
+                        <div class="security-badges">
+                            <span><i class="fa-solid fa-lock"></i> Encrypted Health Data</span>
+                            <span><i class="fa-solid fa-file-shield"></i> HIPAA-Style Security</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-right">
+                    <div class="auth-card glass-panel">
+                        <div class="text-center mb-2"><h3 style="cursor:pointer; color:var(--primary)" onclick="app.navigate('landing')"><i class="fa-solid fa-arrow-left text-sm"></i> Back to Home</h3></div>
+                        <div class="auth-tabs">
+                            <button class="tab-btn active" data-target="login">Login</button>
+                            <button class="tab-btn" data-target="signup">Sign Up</button>
+                        </div>
+                        
+                        <!-- Login Form -->
+                        <form id="form-login" class="auth-form active">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="login-email" required placeholder="Enter your email">
+                                <span class="error-text" id="err-login-email"></span>
+                            </div>
+                            <div class="form-group relative">
+                                <label>Password</label>
+                                <input type="password" id="login-pass" required placeholder="Enter your password">
+                                <i class="fa-solid fa-eye toggle-password"></i>
+                                <span class="error-text" id="err-login-pass"></span>
+                            </div>
+                            <div class="form-options mb-2">
+                                <a href="#" class="text-link">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Login</button>
+                            <div class="divider"><span>OR</span></div>
+                            <button type="button" class="btn btn-secondary w-full google-btn" onclick="app.handleGoogleLogin()">
+                                <i class="fa-brands fa-google"></i> Continue with Google
+                            </button>
+                        </form>
+
+                        <!-- Signup Form -->
+                        <form id="form-signup" class="auth-form hidden">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="reg-name" required placeholder="John Doe">
+                                <span class="error-text" id="err-reg-name"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="reg-email" required placeholder="john@example.com">
+                                <span class="error-text" id="err-reg-email"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" id="reg-mobile" required placeholder="Enter 10-digit number">
+                                <span class="error-text" id="err-reg-mobile"></span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" id="reg-age" required min="18" max="120">
+                                </div>
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select id="reg-gender" required>
+                                        <option value="">Select</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group relative">
+                                <label>Password</label>
+                                <input type="password" id="reg-pass" required placeholder="Create a strong password">
+                                <i class="fa-solid fa-eye toggle-password"></i>
+                                <div class="password-strength">
+                                    <div class="strength-bar"></div>
+                                </div>
+                                <span class="error-text" id="err-reg-pass"></span>
+                            </div>
+                            <div class="form-group relative">
+                                <label>Confirm Password</label>
+                                <input type="password" id="reg-pass-confirm" required placeholder="Confirm password">
+                                <span class="error-text" id="err-reg-match"></span>
+                            </div>
+                            <div class="form-group checkbox-group mb-2">
+                                <input type="checkbox" id="reg-terms" required>
+                                <label for="reg-terms" class="text-sm">I agree to the Terms & Privacy Policy</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: HEALTH PROFILE SETUP -->
+        <!-- ============================================== -->
+        <div id="view-profile" class="view hidden">
+            <!-- Kept exactly the same functionality, just updated name if needed -->
+            <div class="page-container setup-container">
+                <div class="glass-panel wide-panel">
+                    <h2 class="text-center text-gradient">Setup Your VitaAI Profile</h2>
+                    <p class="text-center mb-2">Our AI needs some baseline data to analyze your lifestyle.</p>
+                    <form id="form-profile">
+                        <div class="setup-grid">
+                            <div class="form-group"><label>Weight (kg)</label><input type="number" id="prof-weight" required></div>
+                            <div class="form-group"><label>Height (cm)</label><input type="number" id="prof-height" required></div>
+                            <div class="form-group"><label>Average Sleep (Hours/Night)</label><input type="number" id="prof-sleep" required max="24"></div>
+                            <div class="form-group"><label>Exercise Frequency (Days/Week)</label><input type="number" id="prof-exercise" required max="7"></div>
+                            <div class="form-group"><label>Stress Level (1-10)</label><input type="range" id="prof-stress" min="1" max="10" value="5"><div class="range-val text-center font-bold text-primary mt-1" id="stress-val">5</div></div>
+                            <div class="form-group"><label>Diet Quality</label><select id="prof-diet" required><option value="excellent">Excellent</option><option value="good">Good</option><option value="average">Average</option><option value="poor">Poor</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full mt-2">Analyze Profile & Generate Dashboard</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: DASHBOARD (App Core) -->
+        <!-- ============================================== -->
+        <div id="view-dashboard" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar glass-panel">
+                    <div class="logo"><i class="fa-solid fa-shield-heart"></i> VitaAI</div>
+                    <ul class="side-nav">
+                        <li class="active"><i class="fa-solid fa-house"></i> Overview</li>
+                        <li onclick="app.navigate('prediction')"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Predictions</li>
+                        <li onclick="app.navigate('landing')"><i class="fa-solid fa-earth-americas"></i> Back to Site</li>
+                        <li class="logout-btn mt-auto" onclick="app.logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</li>
+                    </ul>
+                </aside>
+                <main class="dashboard-main-content">
+                    <header class="dash-header">
+                        <h2>Welcome back, <span id="dash-username" class="text-primary">User</span>!</h2>
+                        <div class="user-avatar shadow-glow"><i class="fa-solid fa-user"></i></div>
+                    </header>
+                    <div class="dash-metrics-grid">
+                        <div class="metric-card glass-card">
+                            <h3>Overall Health Score</h3>
+                            <div class="score-display glow-green" id="dash-health-score">85</div>
+                            <p class="text-sm">Top 15% of users</p>
+                        </div>
+                        <div class="metric-card glass-card">
+                            <h3>BMI Index</h3>
+                            <div class="score-display text-purple" id="dash-bmi">22.5</div>
+                            <p class="text-sm">Normal Range</p>
+                        </div>
+                        <div class="metric-card glass-card" onclick="app.navigate('prediction')" style="cursor:pointer">
+                            <h3>AI Risk Status</h3>
+                            <div class="score-display glow-blue">LOW</div>
+                            <p class="text-link text-sm">View detailed prediction →</p>
+                        </div>
+                    </div>
+                    <div class="charts-grid mt-2">
+                        <div class="chart-box glass-card">
+                            <h3>Weekly Activity</h3>
+                            <div style="height:250px"><canvas id="activityChart"></canvas></div>
+                        </div>
+                        <div class="chart-box glass-card">
+                            <h3>Lifestyle Balance</h3>
+                            <div style="height:250px"><canvas id="balanceChart"></canvas></div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VIEW: PREDICTION -->
+        <!-- ============================================== -->
+        <div id="view-prediction" class="view hidden">
+            <div class="dashboard-layout">
+                <aside class="sidebar glass-panel">
+                    <div class="logo"><i class="fa-solid fa-shield-heart"></i> VitaAI</div>
+                    <ul class="side-nav">
+                        <li onclick="app.navigate('dashboard')"><i class="fa-solid fa-house"></i> Overview</li>
+                        <li class="active"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Predictions</li>
+                        <li onclick="app.navigate('landing')"><i class="fa-solid fa-earth-americas"></i> Back to Site</li>
+                        <li class="logout-btn mt-auto" onclick="app.logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</li>
+                    </ul>
+                </aside>
+                <main class="dashboard-main-content">
+                    <header class="dash-header">
+                        <h2>AI Medical Prediction Analysis</h2>
+                        <button class="btn btn-secondary" onclick="app.navigate('dashboard')">Back to Dashboard</button>
+                    </header>
+                    <div class="prediction-container glass-card mt-2 p-3">
+                        <div class="ai-analysis-header bg-blue-light border-radius-lg p-2 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-robot fa-3x text-primary"></i>
+                            <div>
+                                <h3 class="text-lg">Neural Network Analysis Complete</h3>
+                                <p class="text-sm text-muted">Based on your lifestyle indicators, here is your preventative health forecast.</p>
+                            </div>
+                        </div>
+                        <div class="risk-factors">
+                            <div class="risk-item">
+                                <h4><i class="fa-solid fa-heart text-red"></i> Cardiovascular Risk</h4>
+                                <div class="progress-bar-thin"><div class="fill bg-green" style="width: 15%"></div></div>
+                                <span class="text-sm text-green font-bold">Low (15%)</span>
+                            </div>
+                            <div class="risk-item">
+                                <h4><i class="fa-solid fa-bed text-blue"></i> Sleep Deprivation Effects</h4>
+                                <div class="progress-bar-thin"><div class="fill bg-yellow" style="width: 60%"></div></div>
+                                <span class="text-sm text-yellow font-bold">Moderate (60%)</span>
+                            </div>
+                            <div class="risk-item">
+                                <h4><i class="fa-solid fa-weight-scale text-purple"></i> Metabolic Syndrome</h4>
+                                <div class="progress-bar-thin"><div class="fill bg-green" style="width: 20%"></div></div>
+                                <span class="text-sm text-green font-bold">Low (20%)</span>
+                            </div>
+                        </div>
+                        <div class="ai-recommendations mt-3 bg-white-soft p-3 border-radius-lg">
+                            <h3><i class="fa-solid fa-lightbulb text-yellow"></i> Personalized Action Plan</h3>
+                            <ul class="action-list mt-1" id="action-plan-list"></ul>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- AI PREDICTION FULL SCREEN MODAL -->
+        <div id="prediction-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2>AI Health Prediction</h2>
+                <button class="btn btn-secondary" onclick="app.closePredictionModal()"><i class="fa-solid fa-times"></i> Close</button>
+            </div>
+            
+            <!-- Step 1: Input Screen -->
+            <div class="pred-body" id="view-ai-input">
+                <div class="pred-container-minimal">
+                    <div class="pred-minimal-left">
+                        <h3 class="mb-2" style="font-size: 1.8rem; font-weight: 600;">Lifestyle Assessment</h3>
+                        
+                        <div class="minimal-form-group">
+                            <label>Sleep Hours: <span id="pred-sleep-val" class="text-primary font-bold">7</span> hrs</label>
+                            <input type="range" id="pred-sleep" min="0" max="12" value="7" oninput="document.getElementById('pred-sleep-val').innerText = this.value">
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Stress Level (1-10): <span id="pred-stress-val" class="text-primary font-bold">5</span></label>
+                            <input type="range" id="pred-stress" min="1" max="10" value="5" oninput="document.getElementById('pred-stress-val').innerText = this.value">
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Exercise Frequency</label>
+                            <select id="pred-exercise">
+                                <option value="0">Rarely/None</option>
+                                <option value="2">1-2 times/week</option>
+                                <option value="4" selected>3-4 times/week</option>
+                                <option value="6">5+ times/week</option>
+                            </select>
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Diet Quality</label>
+                            <select id="pred-diet">
+                                <option value="poor">Poor (Fast food)</option>
+                                <option value="average" selected>Average (Mixed)</option>
+                                <option value="good">Good (Balanced)</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-large w-full mt-3" id="analyze-btn" onclick="app.startAnalysis()"><i class="fa-solid fa-microchip"></i> Analyze My Health</button>
+                    </div>
+                    <div class="pred-minimal-right">
+                        <img src="assets/images/human-body.png" alt="Health AI" class="minimal-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Processing Layer -->
+            <div class="pred-body hidden" id="view-ai-processing" style="display: flex; align-items: center; justify-content: center;">
+                <div class="neural-net-loader">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <h2>AI analyzing your health patterns...</h2>
+                </div>
+            </div>
+
+            <!-- Step 3: Results Layer -->
+            <div class="pred-body hidden" id="view-ai-results">
+                <div class="pred-container-minimal">
+                    <div class="pred-minimal-left">
+                        <h3 class="mb-2" style="font-size: 1.8rem; font-weight: 600;">Prediction Results</h3>
+                        
+                        <div class="minimal-card result-score-card mb-2">
+                            <div class="score-info">
+                                <h4>Health Score</h4>
+                                <div class="score-large"><span id="res-score">78</span><small>/100</small></div>
+                            </div>
+                            <div class="risk-info" id="res-risk-box">
+                                <h4>Risk Level</h4>
+                                <div class="risk-badge" id="res-risk-text">Medium</div>
+                            </div>
+                        </div>
+
+                        <div class="minimal-card mb-2">
+                            <h4>Identified Risk Factors</h4>
+                            <ul id="res-risks-list" class="minimal-list mt-1">
+                                <!-- JS injected -->
+                            </ul>
+                        </div>
+
+                        <div class="minimal-card mb-2">
+                            <h4>Personalized Recommendations</h4>
+                            <ul id="res-suggestions-list" class="minimal-list mt-1">
+                                <!-- JS injected -->
+                            </ul>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button class="btn btn-secondary w-full" onclick="app.resetPredictionForm()"><i class="fa-solid fa-rotate-left"></i> Recheck</button>
+                            <button class="btn btn-primary w-full" onclick="app.savePredictionReport()"><i class="fa-solid fa-download"></i> Save</button>
+                        </div>
+                    </div>
+                    <div class="pred-minimal-right">
+                        <img src="assets/images/heartbeat.png" alt="Health Analytics" class="minimal-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIET RECOMMENDATION MODAL -->
+        <div id="diet-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2>Diet Recommendation</h2>
+                <button class="btn btn-secondary" onclick="app.closeDietModal()"><i class="fa-solid fa-times"></i> Close</button>
+            </div>
+            
+            <!-- Step 1: Input Screen -->
+            <div class="pred-body" id="view-diet-input">
+                <div class="pred-container-minimal" style="max-width: 800px;">
+                    <div style="width: 100%;">
+                        <h3 class="mb-2 text-center" style="font-size: 1.8rem; font-weight: 600;">Personalize Your Diet</h3>
+                        
+                        <div class="setup-grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                            <div class="minimal-form-group">
+                                <label>Age</label>
+                                <input type="number" id="diet-age" class="diet-input" placeholder="e.g. 30" required>
+                            </div>
+                            <div class="minimal-form-group">
+                                <label>Gender</label>
+                                <select id="diet-gender" class="diet-input">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="minimal-form-group">
+                                <label>Height (cm)</label>
+                                <input type="number" id="diet-height" class="diet-input" placeholder="e.g. 175" oninput="app.calculateDietBMI()" required>
+                            </div>
+                            <div class="minimal-form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="diet-weight" class="diet-input" placeholder="e.g. 70" oninput="app.calculateDietBMI()" required>
+                            </div>
+                        </div>
+
+                        <div class="minimal-form-group text-center mb-2">
+                            <span style="font-size: 1.1rem; color: var(--text-muted);">Your Estimated BMI: <strong id="diet-bmi-val" class="text-primary">--</strong></span>
+                        </div>
+
+                        <div class="setup-grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                            <div class="minimal-form-group">
+                                <label>Food Preferences</label>
+                                <select id="diet-pref" class="diet-input">
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="non-vegetarian">Non-Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="eggetarian">Eggetarian</option>
+                                </select>
+                            </div>
+                            <div class="minimal-form-group">
+                                <label>Health Goal</label>
+                                <select id="diet-goal" class="diet-input">
+                                    <option value="weight_loss">Weight Loss</option>
+                                    <option value="weight_gain">Weight Gain</option>
+                                    <option value="maintain">Maintain Fitness</option>
+                                    <option value="muscle">Muscle Gain</option>
+                                    <option value="diabetes">Diabetes Care</option>
+                                    <option value="heart">Heart Healthy</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="minimal-form-group mb-2">
+                            <label>Water Intake (Liters): <span id="diet-water-val" class="text-primary font-bold">2.5</span> L</label>
+                            <input type="range" id="diet-water" min="1" max="5" step="0.5" value="2.5" oninput="document.getElementById('diet-water-val').innerText = this.value">
+                        </div>
+                        
+                        <div class="minimal-form-group mb-2">
+                            <label>Exercise Level (Days/Week): <span id="diet-exercise-val" class="text-primary font-bold">3</span></label>
+                            <input type="range" id="diet-exercise" min="0" max="7" value="3" oninput="document.getElementById('diet-exercise-val').innerText = this.value">
+                        </div>
+
+                        <div class="minimal-form-group mb-3">
+                            <label>Sleep (Hours/Night): <span id="diet-sleep-val" class="text-primary font-bold">7</span> hrs</label>
+                            <input type="range" id="diet-sleep" min="4" max="12" value="7" oninput="document.getElementById('diet-sleep-val').innerText = this.value">
+                        </div>
+
+                        <button class="btn btn-primary btn-large w-full mt-2" id="diet-generate-btn" onclick="app.generateDietPlan()"><i class="fa-solid fa-utensils"></i> Generate My Diet Plan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Processing Layer -->
+            <div class="pred-body hidden" id="view-diet-processing" style="display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                <div class="neural-net-loader">
+                    <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?auto=format&fit=crop&w=300&q=80" alt="Nutrition AI" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; box-shadow: var(--shadow-glow);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <h2>AI analyzing your body and lifestyle...</h2>
+                </div>
+            </div>
+
+            <!-- Step 3: Results Layer -->
+            <div class="pred-body hidden" id="view-diet-results">
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div class="dash-header" style="background: transparent; border: none; padding: 0 0 2rem 0;">
+                        <div>
+                            <h2 style="font-size: 2.2rem;">Your Personalized Diet Plan</h2>
+                            <p id="diet-insight-text" class="text-primary font-bold mt-1" style="font-size: 1.1rem;"><i class="fa-solid fa-lightbulb"></i> Your BMI suggests a balanced protein diet.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary" onclick="app.regenerateDietPlan()"><i class="fa-solid fa-rotate-left"></i> Regenerate Plan</button>
+                            <button class="btn btn-primary" onclick="app.saveDietPlan()"><i class="fa-solid fa-download"></i> Save Plan</button>
+                        </div>
+                    </div>
+                    
+                    <div class="meal-card-grid" id="diet-meal-grid">
+                        <!-- JS injected meals -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HEALTH SCORE DASHBOARD MODAL -->
+        <div id="dashboard-modal" class="dashboard-modal hidden">
+            <div class="dash-header">
+                <h2>Health Score Dashboard</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="app.refreshDashboardScore()" id="dash-refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh Score</button>
+                    <button class="btn btn-secondary" onclick="app.downloadDashboardReport()"><i class="fa-solid fa-download"></i> Download Report</button>
+                    <button class="btn btn-secondary" onclick="app.closeDashboardModal()"><i class="fa-solid fa-times"></i> Close</button>
+                </div>
+            </div>
+            <div class="dash-body">
+                <div class="dash-container">
+                    
+                    <!-- Top Section -->
+                    <div class="dash-top-grid">
+                        <div class="dash-main-card glass-card">
+                            <div class="dash-score-wrapper">
+                                <div class="circular-progress" id="dash-main-ring" style="background: conic-gradient(var(--primary) 82%, #e2e8f0 0);">
+                                    <div class="inner-circle">
+                                        <span class="dash-large-score" id="dash-score-val">82</span>
+                                        <span class="dash-small-score">/ 100</span>
+                                    </div>
+                                </div>
+                                <div class="dash-status">
+                                    <h3>Overall Health Status</h3>
+                                    <div class="dash-badge excellent">Excellent</div>
+                                </div>
+                            </div>
+                            <img src="assets/images/wearable.png" alt="Smart Wearable" class="dash-wearable-img">
+                        </div>
+                        
+                        <div class="dash-metrics-grid">
+                            <div class="metric-card glass-card">
+                                <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&q=80&w=300" alt="Sleep">
+                                <div class="mc-content">
+                                    <span>Sleep Score 😴</span>
+                                    <strong>85/100</strong>
+                                </div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=300" alt="Stress">
+                                <div class="mc-content">
+                                    <span>Stress Score 🧠</span>
+                                    <strong>78/100</strong>
+                                </div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&q=80&w=300" alt="Activity">
+                                <div class="mc-content">
+                                    <span>Activity Score 🏃</span>
+                                    <strong>92/100</strong>
+                                </div>
+                            </div>
+                            <div class="metric-card glass-card">
+                                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=300" alt="Nutrition">
+                                <div class="mc-content">
+                                    <span>Nutrition Score 🥗</span>
+                                    <strong>80/100</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Middle Section (Chart) -->
+                    <div class="dash-chart-section mt-3 glass-card">
+                        <h3 class="mb-2">Last 7 Days Health Progress</h3>
+                        <div class="css-bar-chart">
+                            <div class="chart-col"><div class="chart-bar" style="height: 70%;"></div><span>Mon</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 75%;"></div><span>Tue</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 82%;"></div><span>Wed</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 65%;"></div><span>Thu</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 80%;"></div><span>Fri</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 88%;"></div><span>Sat</span></div>
+                            <div class="chart-col"><div class="chart-bar" style="height: 90%;"></div><span>Sun</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bottom Section (Insights) -->
+                    <div class="dash-insights mt-3">
+                        <div class="insight-card glass-card">
+                            <i class="fa-solid fa-moon text-blue"></i>
+                            <p>Your sleep quality improved this week by 15%.</p>
+                        </div>
+                        <div class="insight-card glass-card">
+                            <i class="fa-solid fa-brain text-purple"></i>
+                            <p>Stress level is well under control compared to last month.</p>
+                        </div>
+                        <div class="insight-card glass-card">
+                            <i class="fa-solid fa-person-running text-green"></i>
+                            <p>Exercise consistency is improving, keep it up!</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+
+        <!-- AI CHAT WIDGET -->
+        <div id="ai-chat-widget" class="chat-widget hidden">
+            <div class="chat-header">
+                <h3><i class="fa-solid fa-robot"></i> Health AI Assistant</h3>
+                <button class="chat-close-btn" onclick="app.toggleChat()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-msg ai">Hello! I am your AI health assistant. How can I help you today? Try asking about lifestyle guidance or health tips.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input-field" placeholder="Ask a health question...">
+                <button onclick="app.sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- EXERCISE PLANNING FULL SCREEN MODAL -->
+        <div id="exercise-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2>AI Exercise Planning</h2>
+                <button class="btn btn-secondary" onclick="app.closeExerciseModal()"><i class="fa-solid fa-times"></i> Close</button>
+            </div>
+            
+            <div class="exercise-container">
+                <!-- Left Side: User Inputs -->
+                <div class="exercise-left-col glass-card">
+                    <h3>Personalize Your Fitness Plan</h3>
+                    
+                    <div class="exercise-input-grid">
+                        <div class="minimal-form-group">
+                            <label>Age</label>
+                            <input type="number" id="fit-age" class="diet-input" placeholder="e.g. 28" required>
+                        </div>
+                        <div class="minimal-form-group">
+                            <label>Gender</label>
+                            <select id="fit-gender" class="diet-input">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="minimal-form-group">
+                            <label>Height (cm)</label>
+                            <input type="number" id="fit-height" class="diet-input" placeholder="e.g. 175" oninput="app.calculateExerciseBMI()" required>
+                        </div>
+                        <div class="minimal-form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="fit-weight" class="diet-input" placeholder="e.g. 70" oninput="app.calculateExerciseBMI()" required>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-bmi-val-box text-center">
+                        <span>Your Estimated BMI: <strong id="fit-bmi-val" class="text-primary">--</strong></span>
+                    </div>
+                    
+                    <div class="goal-selection-section">
+                        <label class="section-lbl">Fitness Goal</label>
+                        <div class="fitness-goals-grid">
+                            <div class="fitness-goal-card active" data-goal="Weight Loss" onclick="app.selectFitnessGoal(this, 'Weight Loss')">
+                                <i class="fa-solid fa-weight-scale"></i>
+                                <span>Weight Loss</span>
+                            </div>
+                            <div class="fitness-goal-card" data-goal="Weight Gain" onclick="app.selectFitnessGoal(this, 'Weight Gain')">
+                                <i class="fa-solid fa-circle-arrow-up"></i>
+                                <span>Weight Gain</span>
+                            </div>
+                            <div class="fitness-goal-card" data-goal="Muscle Gain" onclick="app.selectFitnessGoal(this, 'Muscle Gain')">
+                                <i class="fa-solid fa-dumbbell"></i>
+                                <span>Muscle Gain</span>
+                            </div>
+                            <div class="fitness-goal-card" data-goal="Improve Stamina" onclick="app.selectFitnessGoal(this, 'Improve Stamina')">
+                                <i class="fa-solid fa-person-running"></i>
+                                <span>Improve Stamina</span>
+                            </div>
+                            <div class="fitness-goal-card" data-goal="General Fitness" onclick="app.selectFitnessGoal(this, 'General Fitness')">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                                <span>General Fitness</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="fit-goal" value="Weight Loss">
+                    </div>
+                    
+                    <div class="activity-sliders-section">
+                        <div class="minimal-form-group compact-range">
+                            <label>Daily Walking: <span id="fit-walk-val" class="text-primary font-bold">5000</span> steps</label>
+                            <input type="range" id="fit-walk" min="1000" max="15000" step="500" value="5000" oninput="document.getElementById('fit-walk-val').innerText = this.value">
+                        </div>
+                        
+                        <div class="experience-level-group">
+                            <label class="section-lbl">Exercise Experience</label>
+                            <div class="fitness-exp-cards">
+                                <button type="button" class="exp-option active" onclick="app.selectFitnessExp(this, 'Beginner')">Beginner</button>
+                                <button type="button" class="exp-option" onclick="app.selectFitnessExp(this, 'Intermediate')">Intermediate</button>
+                                <button type="button" class="exp-option" onclick="app.selectFitnessExp(this, 'Advanced')">Advanced</button>
+                            </div>
+                            <input type="hidden" id="fit-exp" value="Beginner">
+                        </div>
+                        
+                        <div class="workout-time-group">
+                            <label class="section-lbl">Available Workout Time</label>
+                            <div class="fitness-time-cards">
+                                <button type="button" class="time-option" onclick="app.selectFitnessTime(this, 15)">15 min</button>
+                                <button type="button" class="time-option active" onclick="app.selectFitnessTime(this, 30)">30 min</button>
+                                <button type="button" class="time-option" onclick="app.selectFitnessTime(this, 45)">45 min</button>
+                                <button type="button" class="time-option" onclick="app.selectFitnessTime(this, 60)">60 min</button>
+                            </div>
+                            <input type="hidden" id="fit-time" value="30">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large w-full" id="exercise-generate-btn" onclick="app.generateExercisePlan()">
+                        <i class="fa-solid fa-dumbbell"></i> Generate My Workout Plan
+                    </button>
+                </div>
+                
+                <!-- Right Side: Visuals, Loader & Results -->
+                <div class="exercise-right-col">
+                    <!-- Initial Welcome / Visual State -->
+                    <div id="exercise-view-welcome" class="fit-state-view active">
+                        <div class="fitness-welcome-wrapper">
+                            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Premium Fitness Illustration" class="fitness-hero-illustration">
+                            <div class="welcome-overlay-card">
+                                <h3>Personalized AI Fitness Intelligence</h3>
+                                <p>Receive structured daily exercises, proportional dynamic warm-ups, cardio, strength, and recovery metrics designed around your daily lifestyle capabilities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Loading State -->
+                    <div id="exercise-view-loading" class="fit-state-view hidden">
+                        <div class="fit-loader-wrapper">
+                            <div class="loader-dumbbell-icon">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                                <i class="fa-solid fa-dumbbell inner-dumbbell"></i>
+                            </div>
+                            <h2>AI creating your personalized fitness plan...</h2>
+                            <p>Calculating optimal metabolic response rates...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Plan Results State -->
+                    <div id="exercise-view-results" class="fit-state-view hidden">
+                        <div class="fit-results-content">
+                            <div class="fit-results-header">
+                                <h3>Your Personalized Workout Plan</h3>
+                                <p class="target-bmi-badge">Targeting: <span id="fit-badge-goal">Weight Loss</span></p>
+                            </div>
+                            
+                            <div class="workout-plan-timeline" id="exercise-plan-timeline">
+                                <!-- Dynamic dynamic cards injected -->
+                            </div>
+                            
+                            <div class="fit-insights-card">
+                                <h4><i class="fa-solid fa-circle-info text-primary"></i> Personal AI Insights</h4>
+                                <ul class="fit-insights-list" id="exercise-insights-list">
+                                    <!-- Dynamic insights injected -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Unified Bottom Actions -->
+            <div class="exercise-footer-actions">
+                <button class="btn btn-secondary" onclick="app.closeExerciseModal()"><i class="fa-solid fa-times"></i> Close</button>
+                <button class="btn btn-secondary hidden" id="fit-btn-regenerate" onclick="app.regenerateExercisePlan()"><i class="fa-solid fa-rotate-left"></i> Regenerate Plan</button>
+                <button class="btn btn-primary hidden" id="fit-btn-save" onclick="app.saveExercisePlan()"><i class="fa-solid fa-download"></i> Save Plan</button>
+            </div>
+        </div>
+
+        <!-- RISK DETECTION FULL SCREEN MODAL -->
+        <div id="risk-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2>AI Health Risk Analysis</h2>
+                <button class="btn btn-secondary" onclick="app.closeRiskModal()"><i class="fa-solid fa-times"></i> Close</button>
+            </div>
+            
+            <div class="risk-container">
+                <!-- Left Side: User Inputs -->
+                <div class="risk-left-col glass-card">
+                    <div class="risk-left-header">
+                        <h3>Lifestyle & Habits Input</h3>
+                        <p class="subtitle">Enter your daily behaviors for an instant healthcare risk assessment.</p>
+                    </div>
+                    
+                    <div class="risk-input-scroll-container">
+                        <div class="risk-input-grid">
+                            <!-- Sleep Hours Slider -->
+                            <div class="minimal-form-group">
+                                <label>Daily Sleep: <span id="risk-sleep-val" class="text-primary font-bold">7</span> hours</label>
+                                <input type="range" id="risk-sleep" min="4" max="12" step="0.5" value="7" oninput="document.getElementById('risk-sleep-val').innerText = this.value">
+                            </div>
+                            
+                            <!-- Screen Time Slider -->
+                            <div class="minimal-form-group">
+                                <label>Screen Time: <span id="risk-screen-val" class="text-primary font-bold">5</span> hours</label>
+                                <input type="range" id="risk-screen" min="1" max="16" step="0.5" value="5" oninput="document.getElementById('risk-screen-val').innerText = this.value">
+                            </div>
+                            
+                            <!-- Water Intake Slider -->
+                            <div class="minimal-form-group">
+                                <label>Water Intake: <span id="risk-water-val" class="text-primary font-bold">2.5</span> L</label>
+                                <input type="range" id="risk-water" min="1" max="5" step="0.1" value="2.5" oninput="document.getElementById('risk-water-val').innerText = this.value">
+                            </div>
+                            
+                            <!-- Stress Level -->
+                            <div class="minimal-form-group">
+                                <label class="section-lbl">Stress Level</label>
+                                <div class="toggle-btn-trio">
+                                    <button type="button" class="toggle-option active" onclick="app.selectRiskStress(this, 'Low')">Low</button>
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskStress(this, 'Medium')">Medium</button>
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskStress(this, 'High')">High</button>
+                                </div>
+                                <input type="hidden" id="risk-stress" value="Low">
+                            </div>
+                        </div>
+                        
+                        <div class="risk-input-row">
+                            <!-- Exercise Frequency -->
+                            <div class="minimal-form-group" style="flex: 1.2;">
+                                <label class="section-lbl">Exercise Frequency</label>
+                                <div class="toggle-btn-trio">
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskExercise(this, 'None')">None</button>
+                                    <button type="button" class="toggle-option active" onclick="app.selectRiskExercise(this, 'Active')">Active</button>
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskExercise(this, 'Athlete')">Athlete</button>
+                                </div>
+                                <input type="hidden" id="risk-exercise" value="Active">
+                            </div>
+
+                            <!-- Smoking Habit -->
+                            <div class="minimal-form-group" style="flex: 0.9;">
+                                <label class="section-lbl">Smoking Habit</label>
+                                <div class="toggle-btn-duo">
+                                    <button type="button" class="toggle-option active" onclick="app.selectRiskSmoking(this, 'No')">No</button>
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskSmoking(this, 'Yes')">Yes</button>
+                                </div>
+                                <input type="hidden" id="risk-smoking" value="No">
+                            </div>
+                            
+                            <!-- Alcohol Consumption -->
+                            <div class="minimal-form-group" style="flex: 0.9;">
+                                <label class="section-lbl">Alcohol Habit</label>
+                                <div class="toggle-btn-duo">
+                                    <button type="button" class="toggle-option active" onclick="app.selectRiskAlcohol(this, 'No')">No</button>
+                                    <button type="button" class="toggle-option" onclick="app.selectRiskAlcohol(this, 'Yes')">Yes</button>
+                                </div>
+                                <input type="hidden" id="risk-alcohol" value="No">
+                            </div>
+                        </div>
+                        
+                        <!-- Existing Health Issues (Selection Cards) -->
+                        <div class="health-issues-section">
+                            <label class="section-lbl">Existing Health Concerns</label>
+                            <div class="issues-badges-grid">
+                                <div class="issue-badge" onclick="app.toggleRiskIssue(this, 'Hypertension')">Hypertension</div>
+                                <div class="issue-badge" onclick="app.toggleRiskIssue(this, 'Diabetes')">Diabetes</div>
+                                <div class="issue-badge" onclick="app.toggleRiskIssue(this, 'Asthma')">Asthma</div>
+                                <div class="issue-badge" onclick="app.toggleRiskIssue(this, 'Heart Conditions')">Heart Conditions</div>
+                                <div class="issue-badge active" onclick="app.toggleRiskIssue(this, 'None')">None / Healthy</div>
+                            </div>
+                            <input type="hidden" id="risk-issues" value="None">
+                        </div>
+                    </div>
+                    
+                    <!-- Small premium healthcare image & Analyze Button -->
+                    <div class="risk-left-footer">
+                        <div class="risk-image-wrap">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80" alt="Risk Assessment Hub" class="risk-decor-image">
+                            <span class="decor-text"><i class="fa-solid fa-shield-halved text-primary"></i> Proactive Bio-Scanning</span>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="risk-analyze-btn" onclick="app.analyzeRisk()" style="flex: 1;">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze My Risk
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Visuals, Scanning Loader, or Results -->
+                <div class="risk-right-col">
+                    <!-- State 1: Welcome Visual Overlay -->
+                    <div id="risk-view-welcome" class="risk-state-view active">
+                        <div class="risk-welcome-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Lifestyle AI Diagnostics" class="risk-hero-illustration">
+                            <div class="risk-welcome-card">
+                                <h3>Identify Preventable Anomalies</h3>
+                                <p>Uncover underlying biological, structural, and physiological strain signatures based on aggregate behavioral trends. Click 'Analyze My Risk' on the left to start.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- State 2: Neural Scanning Loader -->
+                    <div id="risk-view-loading" class="risk-state-view hidden">
+                        <div class="risk-scanning-wrapper">
+                            <div class="scanning-scanner">
+                                <div class="scanning-ray"></div>
+                                <i class="fa-solid fa-heart-pulse heartbeat-pulse"></i>
+                                <div class="neural-nodes">
+                                    <span class="node node-1"></span>
+                                    <span class="node node-2"></span>
+                                    <span class="node node-3"></span>
+                                </div>
+                            </div>
+                            <h3>AI analyzing lifestyle risk patterns...</h3>
+                            <p>Correlating habits to cardiometabolic risk coefficients...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- State 3: Analysis Results -->
+                    <div id="risk-view-results" class="risk-state-view hidden">
+                        <div class="risk-results-content">
+                            <div class="risk-results-header">
+                                <h3>AI Risk Assessment Report</h3>
+                                <span class="report-timestamp">Scan Complete</span>
+                            </div>
+                            
+                            <!-- 4 Risk Result Cards with Color Indicators -->
+                            <div class="risk-cards-grid">
+                                <div class="risk-result-card" id="card-risk-sleep">
+                                    <div class="risk-info">
+                                        <i class="fa-solid fa-bed"></i>
+                                        <span>Sleep Risk</span>
+                                    </div>
+                                    <span class="risk-level-badge level-low">Low</span>
+                                </div>
+                                <div class="risk-result-card" id="card-risk-stress">
+                                    <div class="risk-info">
+                                        <i class="fa-solid fa-brain"></i>
+                                        <span>Stress Risk</span>
+                                    </div>
+                                    <span class="risk-level-badge level-medium">Medium</span>
+                                </div>
+                                <div class="risk-result-card" id="card-risk-heart">
+                                    <div class="risk-info">
+                                        <i class="fa-solid fa-heart-pulse"></i>
+                                        <span>Heart Health Risk</span>
+                                    </div>
+                                    <span class="risk-level-badge level-low">Low</span>
+                                </div>
+                                <div class="risk-result-card" id="card-risk-lifestyle">
+                                    <div class="risk-info">
+                                        <i class="fa-solid fa-arrows-to-eye"></i>
+                                        <span>Lifestyle Risk</span>
+                                    </div>
+                                    <span class="risk-level-badge level-high">High</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Medical Risk Visualization Image & AI Recommendations -->
+                            <div class="risk-results-bottom-row">
+                                <div class="risk-visualization-box">
+                                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80" alt="Electrocardiogram Analysis" class="risk-visual-chart">
+                                    <span class="chart-label">Cardiometabolic Risk Vector Map</span>
+                                </div>
+                                
+                                <div class="risk-recommendations-card">
+                                    <h4><i class="fa-solid fa-shield-heart text-purple"></i> Key AI Actions</h4>
+                                    <ul class="risk-rec-list" id="risk-rec-list">
+                                        <!-- Dynamic Suggestions (2-3 concise points) -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer Actions (Close, Recheck, Save) -->
+            <div class="risk-footer-actions">
+                <button class="btn btn-secondary" onclick="app.closeRiskModal()"><i class="fa-solid fa-times"></i> Close</button>
+                <button class="btn btn-secondary hidden" id="risk-btn-recheck" onclick="app.regenerateRiskPlan()"><i class="fa-solid fa-rotate-left"></i> Recheck Risk</button>
+                <button class="btn btn-primary hidden" id="risk-btn-save" onclick="app.saveRiskPlan()"><i class="fa-solid fa-file-shield"></i> Save Report</button>
+            </div>
+        </div>
+
+        <!-- FUTURE HEALTH SIMULATOR FULL SCREEN MODAL -->
+        <div id="future-health-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2>🧬 Future Health Twin Simulator</h2>
+                <button class="btn btn-secondary" onclick="app.closeFutureHealthModal()"><i class="fa-solid fa-times"></i> Close</button>
+            </div>
+            
+            <div class="simulator-container">
+                <!-- Left Column: Inputs -->
+                <div class="simulator-left-col glass-card">
+                    <h3>Current Lifestyle Habits</h3>
+                    <div class="simulator-inputs-scroll">
+                        <div class="minimal-form-group">
+                            <label>Sleep Duration: <span id="sim-sleep-val" class="text-primary font-bold">7</span> hrs/night</label>
+                            <input type="range" id="sim-sleep" min="4" max="12" step="0.5" value="7" oninput="app.runFutureHealthSimulation()">
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Stress Level (1-10): <span id="sim-stress-val" class="text-primary font-bold">5</span></label>
+                            <input type="range" id="sim-stress" min="1" max="10" value="5" oninput="app.runFutureHealthSimulation()">
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Exercise Frequency: <span id="sim-exercise-val" class="text-primary font-bold">3</span> days/week</label>
+                            <input type="range" id="sim-exercise" min="0" max="7" value="3" oninput="app.runFutureHealthSimulation()">
+                        </div>
+
+                        <div class="minimal-form-group">
+                            <label>Diet Quality</label>
+                            <select id="sim-diet" onchange="app.runFutureHealthSimulation()">
+                                <option value="excellent">Excellent (Whole foods, high protein)</option>
+                                <option value="good" selected>Good (Balanced, moderate veggies)</option>
+                                <option value="average">Average (Processed food sometimes)</option>
+                                <option value="poor">Poor (High sugar, fast food)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="minimal-form-group">
+                            <label>Sugar & Processed Food: <span id="sim-sugar-val" class="text-primary font-bold">4</span> / 10</label>
+                            <input type="range" id="sim-sugar" min="1" max="10" value="4" oninput="app.runFutureHealthSimulation()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Column: Digital Twin Projection -->
+                <div class="simulator-center-col glass-card">
+                    <div class="simulator-timeline-tabs">
+                        <button class="sim-tab active" data-days="30" onclick="app.setSimulatorDays(30)">30 Days Forecast</button>
+                        <button class="sim-tab" data-days="90" onclick="app.setSimulatorDays(90)">90 Days Forecast</button>
+                        <button class="sim-tab" data-days="180" onclick="app.setSimulatorDays(180)">180 Days Forecast</button>
+                    </div>
+
+                    <div class="twin-avatar-box">
+                        <div class="avatar-hud-metrics">
+                            <div class="hud-metric" id="hud-cellular-health">Cellular: 90%</div>
+                            <div class="hud-metric" id="hud-recovery-rate">Recovery: Good</div>
+                        </div>
+                        
+                        <div class="twin-projection-wrapper">
+                            <img src="assets/images/hologram.png" alt="Digital Health Twin wireframe" id="sim-twin-avatar" onerror="this.src='https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80'">
+                            <div class="scanning-beam"></div>
+                        </div>
+                        
+                        <div class="twin-status-display">
+                            <div class="status-indicator-dot" id="sim-status-dot"></div>
+                            <span id="sim-status-message">Biometric Sync Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Comparison & Action Plan -->
+                <div class="simulator-right-col glass-card">
+                    <div class="path-comparison-wrapper">
+                        <!-- Current Path Card -->
+                        <div class="path-card path-current" id="path-current-card">
+                            <div class="path-header">
+                                <h4>Current Habits Path</h4>
+                                <span class="path-score-badge" id="sim-current-score">Score: --</span>
+                            </div>
+                            <p class="path-forecast-text" id="sim-current-forecast">Analyzing your future path...</p>
+                        </div>
+                        
+                        <!-- Improved Path Card -->
+                        <div class="path-card path-improved" id="path-improved-card">
+                            <div class="path-header">
+                                <h4>Optimized Habits Path</h4>
+                                <span class="path-score-badge text-green" id="sim-improved-score">Score: --</span>
+                            </div>
+                            <p class="path-forecast-text" id="sim-improved-forecast">Analyzing optimized path...</p>
+                        </div>
+                    </div>
+
+                    <div class="recommendations-box">
+                        <h4><i class="fa-solid fa-wand-magic-sparkles text-purple"></i> Daily Action Steps</h4>
+                        <ul class="rec-steps-list" id="sim-rec-list">
+                            <!-- Recommendations will be populated here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="simulator-footer">
+                <span class="secure-scanning-badge"><i class="fa-solid fa-shield-halved"></i> HIPAA-Compliant Prediction Engine</span>
+                <button class="btn btn-primary" onclick="app.closeFutureHealthModal()">Done Exploring</button>
+            </div>
+        </div>
+
+        <!-- DAILY WELLNESS TRACKER FULL SCREEN MODAL -->
+        <div id="wellness-tracker-modal" class="prediction-modal hidden">
+            <div class="pred-header">
+                <h2><i class="fa-solid fa-heart-pulse"></i> Daily Wellness Tracker</h2>
+                <div class="wellness-header-actions">
+                    <button class="btn btn-secondary" onclick="app.closeWellnessTracker()"><i class="fa-solid fa-times"></i> Close</button>
+                </div>
+            </div>
+            
+            <div class="wellness-container">
+                <!-- Left Column: Today's Check-in -->
+                <div class="wellness-column wellness-left-col glass-card">
+                    <div class="wellness-col-header">
+                        <h3><i class="fa-solid fa-clipboard-user text-primary"></i> Today's Check-in</h3>
+                        <p class="wellness-subtitle">Log your daily metrics to monitor your habits.</p>
+                    </div>
+                    
+                    <div class="wellness-inputs-scroll">
+                        <!-- Sleep Slider -->
+                        <div class="minimal-form-group">
+                            <label>Sleep Duration: <span id="well-sleep-val" class="text-primary font-bold">7</span> hrs</label>
+                            <input type="range" id="well-sleep" min="4" max="12" step="0.5" value="7" oninput="app.updateWellnessRings()">
+                        </div>
+
+                        <!-- Water Slider -->
+                        <div class="minimal-form-group">
+                            <label>Water Intake: <span id="well-water-val" class="text-primary font-bold">1.5</span> L</label>
+                            <input type="range" id="well-water" min="0.5" max="5" step="0.1" value="1.5" oninput="app.updateWellnessRings()">
+                        </div>
+
+                        <!-- Exercise Slider -->
+                        <div class="minimal-form-group">
+                            <label>Exercise Duration: <span id="well-exercise-val" class="text-primary font-bold">20</span> mins</label>
+                            <input type="range" id="well-exercise" min="0" max="120" step="5" value="20" oninput="app.updateWellnessRings()">
+                        </div>
+
+                        <!-- Steps Slider -->
+                        <div class="minimal-form-group">
+                            <label>Steps Walked: <span id="well-steps-val" class="text-primary font-bold">4000</span> steps</label>
+                            <input type="range" id="well-steps" min="1000" max="20000" step="500" value="4000" oninput="app.updateWellnessRings()">
+                        </div>
+
+                        <!-- Mood Selector -->
+                        <div class="minimal-form-group">
+                            <label class="section-lbl">How do you feel today?</label>
+                            <div class="mood-cards-grid">
+                                <div class="mood-card active" data-mood="Excellent" onclick="app.selectWellnessMood(this, 'Excellent')">
+                                    <span class="mood-emoji">🤩</span>
+                                    <span>Excellent</span>
+                                </div>
+                                <div class="mood-card" data-mood="Good" onclick="app.selectWellnessMood(this, 'Good')">
+                                    <span class="mood-emoji">🙂</span>
+                                    <span>Good</span>
+                                </div>
+                                <div class="mood-card" data-mood="Average" onclick="app.selectWellnessMood(this, 'Average')">
+                                    <span class="mood-emoji">😐</span>
+                                    <span>Average</span>
+                                </div>
+                                <div class="mood-card" data-mood="Tired" onclick="app.selectWellnessMood(this, 'Tired')">
+                                    <span class="mood-emoji">😴</span>
+                                    <span>Tired</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="well-mood" value="Excellent">
+                        </div>
+
+                        <!-- Stress Slider -->
+                        <div class="minimal-form-group">
+                            <label>Stress Level: <span id="well-stress-val" class="text-primary font-bold">5</span> / 10</label>
+                            <input type="range" id="well-stress" min="1" max="10" value="5" oninput="app.updateWellnessRings()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Column: Goals & Streak -->
+                <div class="wellness-column wellness-center-col glass-card">
+                    <div class="wellness-col-header">
+                        <h3><i class="fa-solid fa-bullseye text-primary"></i> Daily Targets</h3>
+                    </div>
+
+                    <!-- 2x2 Grid of Circular Goals -->
+                    <div class="wellness-goals-grid">
+                        <!-- Sleep Goal -->
+                        <div class="goal-progress-box">
+                            <div class="circular-progress-svg">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="8" fill="transparent"/>
+                                    <circle id="ring-sleep" cx="50" cy="50" r="40" stroke="var(--primary)" stroke-width="8" fill="transparent"
+                                            stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                </svg>
+                                <div class="ring-val-overlay">
+                                    <span id="ring-sleep-pct" class="font-bold text-sm">0%</span>
+                                </div>
+                            </div>
+                            <div class="goal-info">
+                                <strong>Sleep</strong>
+                                <span>Goal: 8 hrs</span>
+                            </div>
+                        </div>
+
+                        <!-- Water Goal -->
+                        <div class="goal-progress-box">
+                            <div class="circular-progress-svg">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="8" fill="transparent"/>
+                                    <circle id="ring-water" cx="50" cy="50" r="40" stroke="#06B6D4" stroke-width="8" fill="transparent"
+                                            stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                </svg>
+                                <div class="ring-val-overlay">
+                                    <span id="ring-water-pct" class="font-bold text-sm">0%</span>
+                                </div>
+                            </div>
+                            <div class="goal-info">
+                                <strong>Water</strong>
+                                <span>Goal: 3 L</span>
+                            </div>
+                        </div>
+
+                        <!-- Steps Goal -->
+                        <div class="goal-progress-box">
+                            <div class="circular-progress-svg">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="8" fill="transparent"/>
+                                    <circle id="ring-steps" cx="50" cy="50" r="40" stroke="var(--warning)" stroke-width="8" fill="transparent"
+                                            stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                </svg>
+                                <div class="ring-val-overlay">
+                                    <span id="ring-steps-pct" class="font-bold text-sm">0%</span>
+                                </div>
+                            </div>
+                            <div class="goal-info">
+                                <strong>Steps</strong>
+                                <span>Goal: 8000</span>
+                            </div>
+                        </div>
+
+                        <!-- Exercise Goal -->
+                        <div class="goal-progress-box">
+                            <div class="circular-progress-svg">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" stroke="#f1f5f9" stroke-width="8" fill="transparent"/>
+                                    <circle id="ring-exercise" cx="50" cy="50" r="40" stroke="var(--purple)" stroke-width="8" fill="transparent"
+                                            stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                </svg>
+                                <div class="ring-val-overlay">
+                                    <span id="ring-exercise-pct" class="font-bold text-sm">0%</span>
+                                </div>
+                            </div>
+                            <div class="goal-info">
+                                <strong>Exercise</strong>
+                                <span>Goal: 30 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Streak Card -->
+                    <div class="streak-card glass-panel">
+                        <div class="streak-header">
+                            <span class="streak-fire"><i class="fa-solid fa-fire"></i></span>
+                            <div>
+                                <h4>Healthy Streak</h4>
+                                <strong class="streak-days">12 Days</strong>
+                            </div>
+                        </div>
+                        <p class="streak-caption">"You're building healthy habits."</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Wearable, Overview & Motivation -->
+                <div class="wellness-column wellness-right-col glass-card">
+                    <div class="wellness-col-header">
+                        <h3><i class="fa-solid fa-chart-line text-primary"></i> Progress & Insights</h3>
+                    </div>
+
+                    <!-- Compact Smartwatch Sync & Weekly Mini Line Chart -->
+                    <div class="wearable-sync-card glass-panel">
+                        <img src="assets/images/wearable.png" alt="Smartwatch tracker" class="wearable-sync-img">
+                        <div class="wearable-sync-details">
+                            <h5>Tracker Synced</h5>
+                            <span class="text-green text-sm"><i class="fa-solid fa-circle-check"></i> Connected Live</span>
+                        </div>
+                    </div>
+
+                    <!-- Small simple line chart -->
+                    <div class="weekly-overview-chart-box">
+                        <h5>Last 7 Days Progress</h5>
+                        <div style="height: 120px; position: relative;">
+                            <canvas id="wellnessWeeklyLineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Motivation quote card -->
+                    <div class="motivation-quote-card">
+                        <div class="quote-icon-small"><i class="fa-solid fa-quote-left"></i></div>
+                        <p id="well-rotating-quote" class="quote-text">"Small healthy actions repeated daily create lifelong wellness."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Action Footer Buttons -->
+            <div class="wellness-footer-actions">
+                <span class="secure-scanning-badge"><i class="fa-solid fa-heart-pulse"></i> Auto-saves locally</span>
+                <div class="footer-btn-group">
+                    <button class="btn btn-secondary" onclick="app.resetWellnessTracker()"><i class="fa-solid fa-rotate-left"></i> Reset Today</button>
+                    <button class="btn btn-primary" onclick="app.saveWellnessTracker()"><i class="fa-solid fa-floppy-disk"></i> Save Today's Progress</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

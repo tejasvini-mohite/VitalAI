@@ -1,0 +1,13 @@
+{
+  "name": "vitaai-health-predictor",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VitalAI Smart Lifestyle Health Predictor",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
